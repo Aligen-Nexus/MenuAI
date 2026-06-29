@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MenuAI - حوّل قائمتك إلى رقمية</title>
+    <!-- Tailwind CSS للتصميم السريع -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Firebase SDKs (نسخة Compat للسهولة) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    
+    <style>
+        /* تأثير بسيط للخلفية */
+        body { background-color: #0f172a; }
+        .gradient-text {
+            background: linear-gradient(to right, #f97316, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-white font-sans">
+
+    <!-- شريط التنقل (Navbar) -->
+    <nav class="flex justify-between items-center p-6 max-w-6xl mx-auto">
+        <div class="text-2xl font-bold gradient-text">MenuAI</div>
+        <button id="loginBtn" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg transition duration-300">
+            تسجيل الدخول
+        </button>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="flex flex-col items-center justify-center text-center px-6 mt-20">
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+            حوّل قائمتك الورقية إلى<br>
+            <span class="gradient-text">قائمة رقمية احترافية</span><br>
+            خلال أقل من دقيقة
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10">
+            ارفع صورة قائمتك القديمة، ودع الذكاء الاصطناعي يقوم بقراءتها، تنظيمها، وتحويلها إلى قائمة أونلاين مع رمز QR جاهز للطباعة.
+        </p>
+        <button id="startBtn" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-10 rounded-full text-xl transition duration-300 shadow-lg shadow-orange-500/30">
+            ابدأ الآن مجاناً
+        </button>
+    </section>
+
+    <!-- مكان لوضع أمثلة لاحقاً -->
+    <div class="mt-20 text-center text-gray-500">
+        (هنا ستضع لاحقاً صور أمثلة لقوائم جاهزة)
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. إعدادات فايربيس (ضع البيانات التي نسختها من الخطوة 1 هنا)
+        // ==========================================
+        const firebaseConfig = {
+    apiKey: "AIzaSyBY-CnCttuCClOOGZoPXajifZ3ZaG4T2FE",
+    authDomain: "menuai-6dce9.firebaseapp.com",
+    projectId: "menuai-6dce9",
+    storageBucket: "menuai-6dce9.firebasestorage.app",
+    messagingSenderId: "507858461912",
+    appId: "1:507858461912:web:37ee06bc5836f1ef5323ad",
+    measurementId: "G-8HLBNK7BJ6" // هذه اختيارية للإحصائيات
+};
+
+
+        // تهيئة فايربيس
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        // ==========================================
+        // 2. منطق الأزرار
+        // ==========================================
+        const loginBtn = document.getElementById('loginBtn');
+        const startBtn = document.getElementById('startBtn');
+
+        // دالة تسجيل الدخول بجوجل
+        function loginWithGoogle() {
+            auth.signInWithPopup(provider)
+                .then((result) => {
+                    // تسجيل الدخول نجح، سننتقل للوحة التحكم (التي سنبنيها غداً)
+                    window.location.href = "dashboard.html";
+                })
+                .catch((error) => {
+                    console.error("خطأ في تسجيل الدخول", error);
+                    alert("حدث خطأ أثناء تسجيل الدخول");
+                });
+        }
+
+        // ربط الأزرار بالدالة
+        loginBtn.addEventListener('click', loginWithGoogle);
+        startBtn.addEventListener('click', loginWithGoogle);
+
+        // مراقبة حالة المستخدم (إذا كان مسجل دخول مسبقاً لا يطلب منه تسجيل الدخول مرة أخرى)
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                // المستخدم مسجل الدخول، انتقل مباشرة للوحة التحكم
+                window.location.href = "dashboard.html";
+            }
+        });
+    </script>
+</body>
+</html>
